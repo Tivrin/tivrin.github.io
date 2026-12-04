@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tivrin.github.io/sitemap.xml
