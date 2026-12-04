@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Tivrin Open Source &amp; Developers — MCP Server, Live Job Trackers, RSS &amp; Widgets</title>
   <meta name="description" content="Official open-source developer hub for Tivrin (tivrin.com): live Model Context Protocol (MCP) server across 600,000+ direct employer roles, daily auto-updated GitHub job trackers, embeddable job widgets, SVG hiring badges, and public RSS/JSON feeds." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2723%27 fill=%27%2314130f%27/%3E%3Cpolygon points=%2715.66,16 94,16 84.34,39 6,39%27 fill=%27%23f7c600%27 transform=%27rotate(-7 50 27.5)%27/%3E%3Crect x=%2742%27 y=%2736%27 width=%2720%27 height=%2752%27 rx=%275%27 fill=%27%23f7f6f0%27/%3E%3C/svg%3E" />
   <link rel="canonical" href="https://tivrin.github.io/" />
   <meta property="og:title" content="Tivrin Open Source & Developers — MCP Server & Live Job Trackers" />
   <meta property="og:description" content="Apply to any job in 1 click. Connect Claude, ChatGPT & Cursor to 600,000+ verified jobs via public MCP, embed live job boards, or subscribe to open RSS/JSON feeds." />
@@ -33,48 +34,6 @@
     }
   }
   
-    const MCP_SNIPPETS = {
-      "claude-code": "claude mcp add --transport http tivrin https://tivrin.com/mcp/public",
-      "claude-desktop": JSON.stringify({ mcpServers: { tivrin: { command: "npx", args: ["-y", "mcp-remote", "https://tivrin.com/mcp/public"] } } }, null, 2),
-      "cursor": JSON.stringify({ mcpServers: { tivrin: { url: "https://tivrin.com/mcp/public" } } }, null, 2),
-      "vscode": JSON.stringify({ servers: { tivrin: { type: "http", url: "https://tivrin.com/mcp/public" } } }, null, 2),
-      "windsurf": JSON.stringify({ mcpServers: { tivrin: { serverUrl: "https://tivrin.com/mcp/public" } } }, null, 2),
-      "cline": JSON.stringify({ mcpServers: { tivrin: { url: "https://tivrin.com/mcp/public", transportType: "streamableHttp" } } }, null, 2),
-      "zed": JSON.stringify({ context_servers: { tivrin: { url: "https://tivrin.com/mcp/public" } } }, null, 2),
-      "gemini": "gemini mcp add --transport http tivrin https://tivrin.com/mcp/public"
-    };
-    function setMcpTab(key, btn) {
-      document.querySelectorAll("#mcp-tabs .tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("mcp-snippet").textContent = MCP_SNIPPETS[key];
-    }
-    let badgeTheme = "dark";
-    function setBadgeTheme(t) {
-      badgeTheme = t;
-      document.getElementById("th-dark").classList.toggle("active", t === "dark");
-      document.getElementById("th-light").classList.toggle("active", t === "light");
-      updateBadge();
-    }
-    function updateBadge() {
-      const slug = (document.getElementById("badge-slug").value || "accenture-53").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
-      if (!slug) return;
-      const imgUrl = "https://tivrin.com/api/badge/hiring/" + encodeURIComponent(slug) + (badgeTheme === "light" ? "?theme=light" : "");
-      const linkUrl = "https://tivrin.com/companies/" + encodeURIComponent(slug);
-      document.getElementById("badge-preview-img").src = imgUrl;
-      document.getElementById("badge-preview-link").href = linkUrl;
-      document.getElementById("badge-md").textContent = "[![Hiring on Tivrin](" + imgUrl + ")](" + linkUrl + ")";
-    }
-    function copyBadgeHtml(btn) {
-      const slug = (document.getElementById("badge-slug").value || "accenture-53").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
-      const imgUrl = "https://tivrin.com/api/badge/hiring/" + encodeURIComponent(slug) + (badgeTheme === "light" ? "?theme=light" : "");
-      const linkUrl = "https://tivrin.com/companies/" + encodeURIComponent(slug);
-      const code = '<a href="' + linkUrl + '" target="_blank" rel="noopener"><img src="' + imgUrl + '" alt="Hiring on Tivrin" height="34" /></a>';
-      navigator.clipboard.writeText(code).then(function() {
-        btn.textContent = "Copied HTML!";
-        setTimeout(function() { btn.textContent = "Copy HTML"; }, 1800);
-      });
-    }
-    
   </script>
   <style>
     :root { --bg: #0f0e0b; --card: #181712; --border: #2c2921; --fg: #f7f6f0; --muted: #b8b5a7; --accent: #f7c600; --accent-fg: #14130f; --green: #22c55e; }
@@ -281,11 +240,56 @@
 
   <script>
     function copyCmd(id, btn) {
+      var orig = btn.getAttribute("data-orig") || btn.textContent;
+      btn.setAttribute("data-orig", orig);
       navigator.clipboard.writeText(document.getElementById(id).textContent.trim()).then(function() {
         btn.textContent = "Copied!";
-        setTimeout(function() { btn.textContent = "Copy"; }, 1800);
+        setTimeout(function() { btn.textContent = orig; }, 1800);
       });
     }
+
+    const MCP_SNIPPETS = {
+      "claude-code": "claude mcp add --transport http tivrin https://tivrin.com/mcp/public",
+      "claude-desktop": JSON.stringify({ mcpServers: { tivrin: { command: "npx", args: ["-y", "mcp-remote", "https://tivrin.com/mcp/public"] } } }, null, 2),
+      "cursor": JSON.stringify({ mcpServers: { tivrin: { url: "https://tivrin.com/mcp/public" } } }, null, 2),
+      "vscode": JSON.stringify({ servers: { tivrin: { type: "http", url: "https://tivrin.com/mcp/public" } } }, null, 2),
+      "windsurf": JSON.stringify({ mcpServers: { tivrin: { serverUrl: "https://tivrin.com/mcp/public" } } }, null, 2),
+      "cline": JSON.stringify({ mcpServers: { tivrin: { url: "https://tivrin.com/mcp/public", transportType: "streamableHttp" } } }, null, 2),
+      "zed": JSON.stringify({ context_servers: { tivrin: { url: "https://tivrin.com/mcp/public" } } }, null, 2),
+      "gemini": "gemini mcp add --transport http tivrin https://tivrin.com/mcp/public"
+    };
+    function setMcpTab(key, btn) {
+      document.querySelectorAll("#mcp-tabs .tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("mcp-snippet").textContent = MCP_SNIPPETS[key];
+    }
+    let badgeTheme = "dark";
+    function setBadgeTheme(t) {
+      badgeTheme = t;
+      document.getElementById("th-dark").classList.toggle("active", t === "dark");
+      document.getElementById("th-light").classList.toggle("active", t === "light");
+      updateBadge();
+    }
+    function updateBadge() {
+      const slug = (document.getElementById("badge-slug").value || "accenture-53").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+      if (!slug) return;
+      const imgUrl = "https://tivrin.com/api/badge/hiring/" + encodeURIComponent(slug) + (badgeTheme === "light" ? "?theme=light" : "");
+      const linkUrl = "https://tivrin.com/companies/" + encodeURIComponent(slug);
+      document.getElementById("badge-preview-img").src = imgUrl;
+      document.getElementById("badge-preview-link").href = linkUrl;
+      document.getElementById("badge-md").textContent = "[![Hiring on Tivrin](" + imgUrl + ")](" + linkUrl + ")";
+    }
+    function copyBadgeHtml(btn) {
+      const slug = (document.getElementById("badge-slug").value || "accenture-53").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+      const imgUrl = "https://tivrin.com/api/badge/hiring/" + encodeURIComponent(slug) + (badgeTheme === "light" ? "?theme=light" : "");
+      const linkUrl = "https://tivrin.com/companies/" + encodeURIComponent(slug);
+      const code = '<a href="' + linkUrl + '" target="_blank" rel="noopener"><img src="' + imgUrl + '" alt="Hiring on Tivrin" height="34" /></a>';
+      navigator.clipboard.writeText(code).then(function() {
+        btn.textContent = "Copied HTML!";
+        setTimeout(function() { btn.textContent = "Copy HTML"; }, 1800);
+      });
+    }
+    
   </script>
 </body>
 </html>
