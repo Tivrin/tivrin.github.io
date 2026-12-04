@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>Tivrin Live Verified Job Feeds (600,000+ Direct Employer Roles)</title></head>
+  <body>
+    <outline text="Tivrin Live Job Feeds" title="Tivrin Live Job Feeds">
+      <outline type="rss" text="Tivrin — Remote Worldwide Jobs" title="Tivrin Remote Jobs" xmlUrl="https://tivrin.com/feeds/rss/remote" htmlUrl="https://tivrin.com/remote" />
+      <outline type="rss" text="Tivrin — Software &amp; Tech Jobs" title="Tivrin Tech Jobs" xmlUrl="https://tivrin.com/feeds/rss/tech" htmlUrl="https://tivrin.com/jobs" />
+      <outline type="rss" text="Tivrin — AI, ML &amp; Data Jobs" title="Tivrin AI/ML Jobs" xmlUrl="https://tivrin.com/feeds/rss/ai-ml" htmlUrl="https://tivrin.com/jobs" />
+      <outline type="rss" text="Tivrin — Finance, CA &amp; Consulting Jobs" title="Tivrin Finance Jobs" xmlUrl="https://tivrin.com/feeds/rss/finance" htmlUrl="https://tivrin.com/jobs" />
+      <outline type="rss" text="Tivrin — India Freshers &amp; Off-Campus" title="Tivrin Fresher Jobs" xmlUrl="https://tivrin.com/feeds/rss/freshers" htmlUrl="https://tivrin.com/off-campus" />
+      <outline type="rss" text="Tivrin — Verified Paid Internships" title="Tivrin Internships" xmlUrl="https://tivrin.com/feeds/rss/internships" htmlUrl="https://tivrin.com/internships" />
+      <outline type="rss" text="Tivrin — Dubai, UAE &amp; GCC Jobs" title="Tivrin Gulf Jobs" xmlUrl="https://tivrin.com/feeds/rss/gulf" htmlUrl="https://tivrin.com/overseas" />
+      <outline type="rss" text="Tivrin — Global Verified Jobs" title="Tivrin Global Jobs" xmlUrl="https://tivrin.com/feeds/rss/global" htmlUrl="https://tivrin.com/jobs" />
+    </outline>
+  </body>
+</opml>

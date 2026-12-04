@@ -32,6 +32,49 @@
       ]
     }
   }
+  
+    const MCP_SNIPPETS = {
+      "claude-code": "claude mcp add --transport http tivrin https://tivrin.com/mcp/public",
+      "claude-desktop": JSON.stringify({ mcpServers: { tivrin: { command: "npx", args: ["-y", "mcp-remote", "https://tivrin.com/mcp/public"] } } }, null, 2),
+      "cursor": JSON.stringify({ mcpServers: { tivrin: { url: "https://tivrin.com/mcp/public" } } }, null, 2),
+      "vscode": JSON.stringify({ servers: { tivrin: { type: "http", url: "https://tivrin.com/mcp/public" } } }, null, 2),
+      "windsurf": JSON.stringify({ mcpServers: { tivrin: { serverUrl: "https://tivrin.com/mcp/public" } } }, null, 2),
+      "cline": JSON.stringify({ mcpServers: { tivrin: { url: "https://tivrin.com/mcp/public", transportType: "streamableHttp" } } }, null, 2),
+      "zed": JSON.stringify({ context_servers: { tivrin: { url: "https://tivrin.com/mcp/public" } } }, null, 2),
+      "gemini": "gemini mcp add --transport http tivrin https://tivrin.com/mcp/public"
+    };
+    function setMcpTab(key, btn) {
+      document.querySelectorAll("#mcp-tabs .tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("mcp-snippet").textContent = MCP_SNIPPETS[key];
+    }
+    let badgeTheme = "dark";
+    function setBadgeTheme(t) {
+      badgeTheme = t;
+      document.getElementById("th-dark").classList.toggle("active", t === "dark");
+      document.getElementById("th-light").classList.toggle("active", t === "light");
+      updateBadge();
+    }
+    function updateBadge() {
+      const slug = (document.getElementById("badge-slug").value || "accenture-53").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+      if (!slug) return;
+      const imgUrl = "https://tivrin.com/api/badge/hiring/" + encodeURIComponent(slug) + (badgeTheme === "light" ? "?theme=light" : "");
+      const linkUrl = "https://tivrin.com/companies/" + encodeURIComponent(slug);
+      document.getElementById("badge-preview-img").src = imgUrl;
+      document.getElementById("badge-preview-link").href = linkUrl;
+      document.getElementById("badge-md").textContent = "[![Hiring on Tivrin](" + imgUrl + ")](" + linkUrl + ")";
+    }
+    function copyBadgeHtml(btn) {
+      const slug = (document.getElementById("badge-slug").value || "accenture-53").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+      const imgUrl = "https://tivrin.com/api/badge/hiring/" + encodeURIComponent(slug) + (badgeTheme === "light" ? "?theme=light" : "");
+      const linkUrl = "https://tivrin.com/companies/" + encodeURIComponent(slug);
+      const code = '<a href="' + linkUrl + '" target="_blank" rel="noopener"><img src="' + imgUrl + '" alt="Hiring on Tivrin" height="34" /></a>';
+      navigator.clipboard.writeText(code).then(function() {
+        btn.textContent = "Copied HTML!";
+        setTimeout(function() { btn.textContent = "Copy HTML"; }, 1800);
+      });
+    }
+    
   </script>
   <style>
     :root { --bg: #0f0e0b; --card: #181712; --border: #2c2921; --fg: #f7f6f0; --muted: #b8b5a7; --accent: #f7c600; --accent-fg: #14130f; --green: #22c55e; }
@@ -77,6 +120,14 @@
     .feed-chip:hover { border-color: var(--accent); text-decoration: none; }
     .widget-frame { width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 14px; background: #14130f; }
     footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--muted); font-size: 13.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab { background: #1c1a14; color: var(--muted); border: 1px solid var(--border); padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    pre.code-pane { background: #14130f; border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--fg); margin: 0 0 12px; }
+    .builder-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .input { background: #14130f; color: var(--fg); border: 1px solid var(--border); border-radius: 9px; padding: 9px 13px; font-size: 14px; min-width: 240px; }
+    
   </style>
 </head>
 <body>
@@ -110,7 +161,7 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="https://tivrin.com/jobs">Browse Live Jobs</a>
         <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/ai-job-copilot-by-tivrin/lgbahmiopiikenffpkiddgokmfojeljo">Chrome Copilot Extension</a>
-        <a class="btn btn-ghost" href="https://github.com/tivrin">GitHub Organization (12 Repos)</a>
+        <a class="btn btn-ghost" href="https://github.com/tivrin">GitHub Organization (14 Repos)</a>
         <a class="btn btn-ghost" href="https://www.producthunt.com/products/tivrin">Product Hunt</a>
       </div>
       <div class="cmd-box" id="mcp">
@@ -121,7 +172,7 @@
         <div class="stat"><b>600,000+</b><span>Open roles across Global Remote, UAE/GCC &amp; India</span></div>
         <div class="stat"><b>33,000+</b><span>Direct employer career portals indexed</span></div>
         <div class="stat"><b>Zero Auth</b><span>Public Streamable HTTP MCP &amp; 8 RSS/JSON feeds</span></div>
-        <div class="stat"><b>12 Repos</b><span>Daily auto-updated trackers, bots, widgets &amp; datasets</span></div>
+        <div class="stat"><b>14 Repos</b><span>Daily auto-updated trackers, bots, widgets &amp; datasets</span></div>
       </div>
     </div>
 
@@ -156,6 +207,45 @@
       </div>
     </section>
 
+    
+    <section id="mcp-config">
+      <h2>Interactive 8-Client MCP Setup Generator (Zero Auth)</h2>
+      <p class="sec-sub">Pick your AI client and copy the verified config for <code>https://tivrin.com/mcp/public</code> (Official MCP Registry: <code>io.github.Tivrin/tivrin-mcp-server</code>).</p>
+      <div class="tabs" id="mcp-tabs">
+        <button class="tab active" onclick="setMcpTab('claude-code', this)">Claude Code</button>
+        <button class="tab" onclick="setMcpTab('claude-desktop', this)">Claude Desktop</button>
+        <button class="tab" onclick="setMcpTab('cursor', this)">Cursor</button>
+        <button class="tab" onclick="setMcpTab('vscode', this)">VS Code Copilot</button>
+        <button class="tab" onclick="setMcpTab('windsurf', this)">Windsurf</button>
+        <button class="tab" onclick="setMcpTab('cline', this)">Cline</button>
+        <button class="tab" onclick="setMcpTab('zed', this)">Zed</button>
+        <button class="tab" onclick="setMcpTab('gemini', this)">Gemini CLI</button>
+      </div>
+      <pre class="code-pane" id="mcp-snippet">claude mcp add --transport http tivrin https://tivrin.com/mcp/public</pre>
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="copyCmd('mcp-snippet', this)">Copy Config</button>
+        <a class="btn btn-ghost" href="https://github.com/Tivrin/tivrin-mcp-server/tree/main/skills/tivrin-job-search">Install Claude SKILL.md →</a>
+        <a class="btn btn-ghost" href="https://mcpservers.org/servers/tivrin/tivrin-mcp-server">Verified on mcpservers.org →</a>
+      </div>
+    </section>
+
+    <section id="badge-builder">
+      <h2>Live Employer "Hiring on Tivrin" SVG Badge Builder</h2>
+      <p class="sec-sub">Type any company slug from <code>tivrin.com/companies/&lt;slug&gt;</code> to preview your auto-updating SVG badge and copy the Markdown/HTML snippet for GitHub READMEs or Notion.</p>
+      <div class="builder-row">
+        <input class="input" id="badge-slug" value="accenture-53" oninput="updateBadge()" aria-label="Company slug" placeholder="e.g. accenture-53" />
+        <button class="tab active" id="th-dark" onclick="setBadgeTheme('dark')">Dark Theme</button>
+        <button class="tab" id="th-light" onclick="setBadgeTheme('light')">Light Theme</button>
+        <a id="badge-preview-link" href="https://tivrin.com/companies/accenture-53" target="_blank" rel="noopener"><img id="badge-preview-img" src="https://tivrin.com/api/badge/hiring/accenture-53" alt="Hiring on Tivrin badge preview" height="34" /></a>
+      </div>
+      <pre class="code-pane" id="badge-md">[![Hiring on Tivrin](https://tivrin.com/api/badge/hiring/accenture-53)](https://tivrin.com/companies/accenture-53)</pre>
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="copyCmd('badge-md', this)">Copy Markdown</button>
+        <button class="btn btn-ghost" onclick="copyBadgeHtml(this)">Copy HTML</button>
+        <a class="btn btn-ghost" href="https://tivrin.github.io/feeds.opml" download>Download All 8 RSS Feeds (OPML) ↓</a>
+      </div>
+    </section>
+    
     <section id="feeds">
       <h2>Live Public RSS/Atom/JSON Feeds, Hiring Badges &amp; Embedded Widget</h2>
       <p class="sec-sub">Plug real-time verified jobs into Feedly, Zapier, n8n, Notion, or your engineering blog in seconds.</p>
