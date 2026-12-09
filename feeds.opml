@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <opml version="2.0">
-  <head><title>Tivrin Live Verified Job Feeds (465,000+ Direct Employer Roles)</title></head>
+  <head><title>Tivrin Live Verified Job Feeds (500,000+ Verified Direct-Employer Roles)</title></head>
   <body>
     <outline text="Tivrin Live Job Feeds" title="Tivrin Live Job Feeds">
+      <outline type="rss" text="Tivrin — Verified 100%-Remote Jobs (10,700+ Roles)" title="Tivrin 100%-Remote XML Feed" xmlUrl="https://tivrin.com/feeds/generic-remote.xml" htmlUrl="https://tivrin.com/remote" />
       <outline type="rss" text="Tivrin — Remote Worldwide Jobs" title="Tivrin Remote Jobs" xmlUrl="https://tivrin.com/feeds/rss/remote" htmlUrl="https://tivrin.com/remote" />
       <outline type="rss" text="Tivrin — Software &amp; Tech Jobs" title="Tivrin Tech Jobs" xmlUrl="https://tivrin.com/feeds/rss/tech" htmlUrl="https://tivrin.com/jobs" />
       <outline type="rss" text="Tivrin — AI, ML &amp; Data Jobs" title="Tivrin AI/ML Jobs" xmlUrl="https://tivrin.com/feeds/rss/ai-ml" htmlUrl="https://tivrin.com/jobs" />
